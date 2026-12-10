@@ -1,0 +1,83 @@
+{
+  id: 1793801407,
+  name: 'Hongguo - Custom GKD',
+  version: 5,
+  author: 'QG',
+  categories: [],
+  globalGroups: [],
+  apps: [
+    {
+      id: 'com.phoenix.read',
+      name: '红果免费短剧',
+      groups: [
+        {
+          key: 5,
+          name: '功能类-短剧页广告上滑持续重试',
+          desc: '识别可见的上滑看短剧提示，等待1秒后复查并上滑。',
+          enable: true,
+          actionCd: 500,
+          actionDelay: 1000,
+          fastQuery: false,
+          matchRoot: true,
+          activityIds: [
+            'com.dragon.read.component.shortvideo.impl.ShortSeriesActivity',
+            'com.dragon.read.pages.main.MainFragmentActivity',
+          ],
+          rules: [
+            {
+              action: 'swipe',
+              swipeArg: {
+                start: {
+                  x: 'screenWidth / 2',
+                  y: 'screenHeight * 0.7',
+                },
+                end: {
+                  x: 'screenWidth / 2',
+                  y: 'screenHeight * 0.3',
+                },
+                duration: 200,
+              },
+              matches: [
+                'TextView[text="上滑继续观看短剧" || text="上滑继续看短剧"][visibleToUser=true]',
+              ],
+            },
+          ],
+        },
+        {
+          key: 7,
+          name: 'CHATGPT-短剧广告上滑持续重试',
+          desc: '识别带底部上滑图标的广告布局，等待300毫秒，复查仍可见才上滑。每次上滑后冷却1秒，布局消失时停止。',
+          enable: true,
+          actionDelay: 300,
+          fastQuery: false,
+          matchRoot: true,
+          activityIds: [
+            'com.dragon.read.component.shortvideo.impl.ShortSeriesActivity',
+          ],
+          rules: [
+            {
+              key: 2,
+              name: '广告布局可见时重复上滑',
+              action: 'swipe',
+              actionCd: 1000,
+              swipeArg: {
+                start: {
+                  x: 'screenWidth * 0.25',
+                  y: 'screenHeight * 0.7',
+                },
+                end: {
+                  x: 'screenWidth * 0.25',
+                  y: 'screenHeight * 0.3',
+                },
+                duration: 200,
+              },
+              matches: [
+                'RecyclerView[visibleToUser=true] >n ViewGroup[visibleToUser=true][getChild(1).name="android.widget.ImageView"][getChild(1).visibleToUser=true][getChild(1).top>=getChild(0).bottom][getChild(1).width<width.div(8)][getChild(1).top>=bottom.minus(height.div(8))] > ViewGroup[index=0][visibleToUser=true] >n TextureView[visibleToUser=true]',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}
